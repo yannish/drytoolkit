@@ -3,6 +3,14 @@ using UnityEngine;
 
 public static class VectorExtensions
 {
+    public static Vector3 ClosestOnSegment(Vector3 a, Vector3 b, Vector3 p, out float t)
+    {
+        Vector3 ab = b - a;
+        float sqrLen = ab.sqrMagnitude;
+        t = sqrLen > 1e-12f ? Mathf.Clamp01(Vector3.Dot(p - a, ab) / sqrLen) : 0f;
+        return a + ab * t;
+    }
+    
     public static Color WithAlpha(this Color c, float alpha) => new Color(c.r, c.g, c.b, alpha);
 
     public static Vector4 SmoothDamp(
