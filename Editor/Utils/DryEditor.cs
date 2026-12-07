@@ -135,10 +135,14 @@ namespace drytoolkit.Editor.Utils
             _animBools = null;
         }
 
-        public override bool RequiresConstantRepaint() => _hasInspectableFields;
+        // Stop repainting once the target is destroyed (exiting play mode, scene reload, delete),
+        // otherwise the inspector header redraws a dead object and throws MissingReferenceException.
+        public override bool RequiresConstantRepaint() => _hasInspectableFields && target != null;
 
         public override void OnInspectorGUI()
         {
+            if (target == null) return;
+
             serializedObject.Update();
             serializedObject.DrawScriptField();
 
